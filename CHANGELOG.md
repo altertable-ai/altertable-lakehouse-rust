@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Bug Fixes
+
+* decode `HTTP` query logs and read/write running-query progress at the top level, preserving `QueryLogResponse.progress` and legacy session kinds
+
 ### Features
 
 * add named and positional query bind values through `QueryRequest.params`

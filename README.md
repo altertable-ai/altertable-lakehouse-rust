@@ -161,8 +161,16 @@ let log = client
     .get_query("123e4567-e89b-12d3-a456-426614174000")
     .await?;
 println!("query {}", log.log.uuid);
+if let Some(progress) = &log.progress {
+    println!("{}% ({} / {} rows)", progress.percentage, progress.rows_processed, progress.total_rows);
+}
 # Ok(()) }
 ```
+
+The server sends progress fields at the top level; the SDK exposes them through
+`log.progress`. A finished query (or an unreachable session) has no estimate, not
+a zero-percent estimate. Current logs use `SessionKind::Http` (`"HTTP"` on the
+wire); legacy `HttpQuery` and other session kinds remain readable.
 
 ### cancel_query
 
