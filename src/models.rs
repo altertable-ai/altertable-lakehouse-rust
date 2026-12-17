@@ -153,6 +153,8 @@ pub enum TaskStatus {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SessionKind {
     ArrowFlightSQL,
+    #[serde(rename = "HTTP")]
+    Http,
     HttpQuery,
     HttpCancel,
     HttpValidate,
@@ -194,7 +196,9 @@ pub struct Progress {
 pub struct QueryLogResponse {
     #[serde(flatten)]
     pub log: QueryLog,
-    #[serde(default)]
+    /// Running-query estimate, encoded at the same level as the log fields.
+    /// Finished queries omit it; absence is not a zero-percent estimate.
+    #[serde(flatten)]
     pub progress: Option<Progress>,
 }
 
